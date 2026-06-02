@@ -1,0 +1,35 @@
+.breadcrumb {
+    @apply w-screen overflow-x-auto bg-white border-y border-arsenic-200 py-2;
+}
+
+.breadcrumb .breadcrumb-list {
+    @apply flex h-8 flex-nowrap gap-1 my-0 text-arsenic-800 md:gap-2 [&>li]:flex [&>li]:pl-0;
+}
+
+.breadcrumb-list > .breadcrumb-home {
+    @apply aspect-square;
+}
+
+.breadcrumb-list > .breadcrumb-home a {
+    @apply flex size-full items-center justify-center;
+}
+
+.breadcrumb-list > .breadcrumb-home span {
+    @apply size-4 leading-none;
+}
+
+.breadcrumb-list > .breadcrumb-separator {
+    @apply pointer-events-none flex items-center text-arsenic-400;
+}
+
+.breadcrumb-list > .breadcrumb-separator span {
+    @apply w-4 leading-none;
+}
+
+.breadcrumb-list > .breadcrumb-item {
+    @apply flex whitespace-nowrap *:px-2 *:text-sm *:leading-[2rem];
+}
+
+.breadcrumb-list > .breadcrumb-item.current {
+    @apply font-bold text-fern-600;
+}

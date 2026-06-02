@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :focus-visible {
+        @apply outline-none;
+    }
+
+    body {
+        @apply grid min-h-dvh grid-rows-[1fr_auto] font-inter antialiased bg-arsenic-50;
+    }
+
+    ul,
+    ol {
+        @apply my-2 pl-8;
+    }
+
+    ul {
+        @apply list-disc;
+    }
+
+    ol {
+        @apply list-decimal;
+    }
+
+    li {
+        @apply pl-1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-roboto font-semibold text-arsenic-800;
+    }
+
+    h1 {
+        @apply text-5xl;
+    }
+
+    h2 {
+        @apply text-4xl;
+    }
+
+    h3 {
+        @apply text-3xl;
+    }
+
+    h4 {
+        @apply text-2xl;
+    }
+
+    h5 {
+        @apply text-xl;
+    }
+
+    h6 {
+        @apply text-lg;
+    }
+
+    p {
+        @apply mb-2.5;
+    }
+
+    input {
+        @apply h-11;
+    }
+
+    textarea {
+        @apply resize-none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    textarea {
+        @apply border-arsenic-200 placeholder:text-arsenic-400 focus:border-arsenic-500 w-full rounded border bg-white p-2 transition-[border] duration-200 focus:ring-0;
+    }
+}
+
+@layer utilities {
+    .container {
+        @apply mx-auto w-full px-4 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px];
+    }
+
+    .btn {
+        @apply inline-flex h-fit cursor-pointer select-none items-center justify-center rounded border border-transparent px-5.5 py-2 text-center text-sm font-normal transition-colors duration-150 ease-in-out focus:ring-4;
+    }
+
+    .btn.btn-primary {
+        @apply bg-fern-600 text-white hover:bg-fern-500 focus:border-fern-700 focus:ring-arsenic-800/50;
+    }
+
+    .btn.btn-secondary {
+        @apply bg-gray-900 text-white focus:ring-gray-900/20;
+    }
+
+    .btn.btn-tertiary {
+        @apply bg-white text-black border-white hover:bg-white/80 focus:border-white focus:ring-white/50;
+    }
+
+    .btn.btn-secondary.btn-outlined {
+        @apply border-gray-900 bg-transparent text-gray-900 hover:bg-gray-900/5 focus:border-gray-900 focus:ring-gray-900/20;
+    }
+
+    .btn.btn-ghost {
+        @apply bg-transparent text-arsenic-900 hover:bg-black/5 focus:ring-black/15;
+    }
+
+    .btn.btn-payment {
+        @apply min-w-52 px-4 bg-havelock-500 text-white gap-2 focus:ring-havelock-200;
+    }
+
+    .btn.btn-rounded {
+        @apply rounded-full;
+    }
+
+    .btn.btn-icon {
+        @apply size-10 p-0 leading-none;
+    }
+
+    .btn.btn-sm {
+        @apply h-10 px-4 text-sm;
+    }
+
+    .btn.btn-xl {
+        @apply px-8 py-3 text-base;
+    }
+
+    .dialog-overlay {
+        @apply fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0;
+    }
+}
+
+@layer utilities {
+    .sheet-overlay {
+        @apply dialog-overlay;
+    }
+
+    .sheet-wrapper {
+        @apply fixed bg-white size-full z-50 inset-y-0 left-0 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left;
+    }
+}
+
+/********************************
+Base
+********************************/
+.wrapper {
+    @apply pt-16;
+}
+
+.footer {
+    @apply w-full text-sm;
+}
+
+.footer > .footer-top {
+    @apply bg-shark-700 px-4 py-8;
+}
+
+.footer > .footer-bottom {
+    @apply bg-shark-900 px-4 py-2.5 text-shark-300;
+}
+
+.footer .footer-links {
+    @apply mt-2;
+}
+
+.footer .footer-links a {
+    @apply block text-shark-200 whitespace-nowrap text-nowrap leading-loose font-medium hover:text-white transition-colors duration-200 ease-in-out;
+}
+
+/********************************
+Components
+********************************/
+/************* Widget *************/
+.widget {
+    @apply flex items-center gap-2;
+}
+
+.widget .widget-content {
+    @apply flex flex-col justify-center;
+}
+
+.widget .widget-title {
+    @apply mb-0 font-bold uppercase text-white;
+}
+
+.widget .widget-body {
+    @apply text-shark-100;
+}
+
+.widget .widget-icon {
+    @apply flex size-14 shrink-0 border border-shark-900 bg-shark-600 text-white;
+}
+
+.widget .widget-icon > i {
+    @apply m-auto text-2xl;
+}
+
+/************* Header *************/
+.header {
+    @apply flex flex-col;
+}
+
+.banner {
+    @apply h-44 bg-header bg-fixed bg-center bg-cover bg-no-repeat;
+}
+
+.banner > .banner-wrapper {
+    @apply flex h-full px-4;
+}
+
+.banner .banner-title {
+    @apply my-auto text-3xl lg:text-4xl font-bold text-fern-600;
+}
+
+/************* Article *************/
+.content {
+    @apply flex flex-col gap-8 py-20 lg:flex-row;
+}
+
+.content.reverse {
+    @apply lg:flex-row-reverse;
+}
+
+.article {
+    @apply w-full py-20 text-arsenic-600;
+}
+
+.sidebar {
+    @apply w-full lg:max-w-[350px] space-y-4;
+}
+
+.content > .article {
+    @apply py-0;
+}
+
+/************* Card *************/
+.card {
+    @apply bg-white border border-arsenic-200 rounded-md px-4 py-2;
+}
+
+.card > .card-header {
+    @apply mb-2;
+}
+
+.card > .card-header.with-icon {
+    @apply flex gap-2.5;
+}
+
+.card > .card-content {
+    @apply text-arsenic-600 text-sm;
+}
+
+/************* Form *************/
+.form-item {
+    @apply flex w-full flex-col;
+}
+
+.form-item .form-label {
+    @apply text-arsenic-600 p-2 font-semibold;
+}
+
+.form-item .form-label > .form-required {
+    @apply text-sm text-red-500;
+}
+
+.form-group {
+    @apply flex w-full gap-4;
+}
+
+.form-actions {
+    @apply mt-6 flex flex-wrap gap-2;
+}
+
+.form-actions button {
+    @apply rounded-none;
+}
+
+/************* Misc *************/
+.highlight {
+    @apply text-fern-600;
+}
+
+.link-list {
+    @apply [&>a]:block;
+}
+
+.team-item {
+    @apply mx-auto w-fit flex gap-4;
+}
+
+.team-item > .team-image {
+    @apply h-72;
+}
+
+.team-item > .team-content {
+    @apply max-w-3xl;
+}
+
+.admin-item {
+    @apply text-arsenic-600 *:block;
+}
+
+.admin-item .title {
+    @apply font-semibold text-arsenic-800;
+}
+
+.policy-item {
+    @apply mb-4 mt-6;
+}
+
+.policy-item .policy-title {
+    @apply mb-1 text-fern-600;
+}
+
+.policy-item .policy-content {
+    @apply text-arsenic-600;
+}
+
+.gallery {
+    @apply w-fit mx-auto grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0.5;
+}
+
+.gallery > .gallery-item {
+    @apply relative w-full sm:max-w-[268px] cursor-pointer overflow-hidden;
+}
+
+.gallery > .gallery-item > img {
+    @apply transition-transform duration-300 hover:scale-105;
+}
+
+.contact-map {
+    @apply relative h-96 flex items-center justify-center overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:size-full before:bg-black/30 before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 before:z-[1];
+}

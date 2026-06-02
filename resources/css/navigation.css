@@ -1,0 +1,98 @@
+.navigation {
+    @apply fixed z-50 top-0 left-0 w-full h-16 bg-white shadow-md shadow-black/10 px-4;
+}
+
+.navigation > .nav-wrap {
+    @apply h-full flex justify-between;
+}
+
+.nav-wrap > .nav-head {
+    @apply w-full flex items-center justify-between lg:w-fit;
+}
+
+.nav-wrap > .nav-main {
+    @apply hidden lg:flex lg:items-center;
+}
+
+.nav-head .nav-logo {
+    @apply h-12;
+}
+
+.nav-head .nav-trigger {
+    @apply size-10 rounded text-fern-600 flex items-center justify-center hover:bg-black/5 focus:border-arsenic-100 focus:ring-2 focus:ring-black/15 lg:hidden;
+}
+
+.nav-head .nav-trigger > i {
+    @apply text-2xl;
+}
+
+.nav-item,
+.dropdown-item > .dropdown-trigger {
+    @apply inline-flex items-center text-sm font-semibold text-black/70 transition-[color] duration-200 hover:text-black;
+}
+
+.dropdown-item > .dropdown-trigger i {
+    @apply text-2xl;
+}
+
+.dropdown-item > .dropdown-trigger i::before {
+    @apply block w-[18px];
+}
+
+/**** Desktop Nav ****/
+.nav-main .dropdown-item {
+    @apply relative;
+}
+
+.nav-main .nav-item,
+.nav-main .dropdown-item > .dropdown-trigger {
+    @apply relative h-16 px-4 justify-center cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0 after:bg-fern-600 after:transition-[height] after:duration-200 after:ease-in-out hover:after:h-1;
+}
+
+.nav-main .nav-item.active,
+.nav-main .dropdown-item > .dropdown-trigger.active {
+    @apply text-fern-600 after:h-1;
+}
+
+.nav-main .dropdown-item > .dropdown-menu {
+    @apply absolute z-50 top-full bg-white h-fit min-w-[200px] w-max max-w-[400px] border border-black/10 py-2 shadow-sm overflow-hidden;
+}
+
+.nav-main .dropdown-menu > .dropdown-link {
+    @apply inline-flex w-full items-center text-sm px-4 py-1.5 transition-[padding,color,background-color] duration-200 hover:bg-fern-600 hover:text-white;
+}
+
+.nav-main .dropdown-menu > .dropdown-link.active {
+    @apply bg-fern-600 text-white;
+}
+
+/**** Mobile Nav ****/
+.nav-mobile {
+    @apply max-w-[80%] sm:max-w-sm lg:hidden;
+}
+
+.nav-overlay {
+    @apply lg:hidden;
+}
+
+.nav-mobile .nav-item,
+.nav-mobile .dropdown-item > .dropdown-trigger {
+    @apply w-full h-10 px-6 justify-start transition-[color,background-color] [&:not(.active)]:hover:bg-fern-600 [&:not(.active)]:hover:text-white;
+}
+
+.nav-mobile .dropdown-item > .dropdown-trigger {
+    @apply justify-between;
+}
+
+.nav-mobile .dropdown-menu > .dropdown-link {
+    @apply flex w-full h-10 items-center pl-8 pr-4 transition-[padding] duration-200 hover:pl-10 [&:not(.active)]:hover:bg-fern-500 [&:not(.active)]:hover:text-white;
+}
+
+.nav-mobile .nav-item.active,
+.nav-mobile .dropdown-item > .dropdown-trigger.active {
+    @apply text-white bg-fern-600;
+}
+
+.nav-mobile .dropdown-menu > .dropdown-link.active {
+    @apply bg-fern-500 text-white font-semibold;
+}

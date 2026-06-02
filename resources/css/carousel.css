@@ -1,0 +1,19 @@
+.carousel-controls {
+    @apply absolute z-[5] bottom-0 left-0 w-full flex items-center justify-between pointer-events-none lg:top-0 lg:px-8;
+}
+
+.carousel {
+    @apply size-full overflow-hidden;
+}
+
+.carousel .carousel-wrapper {
+    @apply h-full flex;
+}
+
+.carousel .carousel-item {
+    @apply w-full flex justify-center items-center min-w-0 shrink-0;
+}
+
+.carousel-nav-btn {
+    @apply w-full pointer-events-auto focus:ring-0 max-lg:!rounded-none max-lg:focus:!ring-0 lg:w-10;
+}
